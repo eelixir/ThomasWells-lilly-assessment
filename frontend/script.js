@@ -65,14 +65,35 @@ function renderMedicines(data) {
  */
 async function fetchUnreliable() {
     // TODO: implement the retry loop here.
+        try {
+        const response = await fetch('${BASE_URL}/medicines');
+        retry = 0;
+        if (!response.ok) {
+            retry += 1;
+            if (retry == 0){
+                throw new Error(`Response status: ${response.status}`);
+            }
+            else{
+            sleep(100)
+            }
+        }
+
+    const result = await response.json();
+    console.log(result);
+    } catch (error) {
+        console.error(error.message);
+    }
 }
 
 // ---- Button wiring (already works - no need to change) ----
 document.getElementById("load-medicines").addEventListener("click", async () => {
     // TODO: call fetchMedicines() then renderMedicines(data),
     // showing #loading and clearing #error appropriately.
+    fetchMedicines();
+    rednerMedicines(data);
 });
 
 document.getElementById("load-unreliable").addEventListener("click", async () => {
     // TODO: call fetchUnreliable().
-});
+    fetchUnreliable();
+})
