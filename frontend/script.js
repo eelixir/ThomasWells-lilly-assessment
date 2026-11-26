@@ -43,6 +43,7 @@ async function fetchMedicines() {
     } catch (error) {
         console.error(error.message);
     }
+}
 
 
 /**
@@ -55,6 +56,15 @@ function renderMedicines(data) {
     // TODO: build a table (the .results styles expect a <table>), iterate the
     // records, and render each row safely. Use the .invalid class to flag bad
     // values if you like.
+    <table id="medicine-table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+    </table>
 }
 
 /**
